@@ -3,7 +3,7 @@
   "title": "Who Owns the Throne?",
   "startingCash": 10000,
   "strategyStartDate": "2026-03-31",
-  "lastUpdated": "2026-11-29T03:41:42.850Z",
+  "lastUpdated": "2026-11-30T04:09:31.838Z",
   "lastSuccessionCheck": "2026-10-30",
   "successionMargin": 0.005,
   "candidateUniverse": [
@@ -1705,7 +1705,7 @@
   "history": {
     "schemaVersion": 3,
     "startDate": "2026-03-31",
-    "endDate": "2026-11-29",
+    "endDate": "2026-11-30",
     "startingCash": 10000,
     "initialSymbol": "NVDA",
     "baselinePrices": {
@@ -5379,6 +5379,21 @@
         "marketDate": "2026-11-27",
         "isCarriedForward": true,
         "carryForwardReason": "market-closed",
+        "strategySymbol": "AAPL",
+        "strategyValue": 12207.55,
+        "spyValue": 11199.07,
+        "qqqValue": 11278.8,
+        "excessVsSpy": 1008.48,
+        "excessVsQqq": 928.75,
+        "strategyPrice": 358.54,
+        "spyPrice": 728.32,
+        "qqqPrice": 650.99
+      },
+      {
+        "date": "2026-11-30",
+        "marketDate": "2026-11-27",
+        "isCarriedForward": true,
+        "carryForwardReason": "provider-delay",
         "strategySymbol": "AAPL",
         "strategyValue": 12207.55,
         "spyValue": 11199.07,
