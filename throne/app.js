@@ -13,6 +13,7 @@
 		{ key: "excessVsQqq", className: "excess-qqq", label: "Throne − QQQ" }
 	];
 	let snapshots = [];
+	let rotations = [];
 	let startingCash = 10000;
 	let activeView = "value";
 	let selectedIndex = 0;
@@ -71,6 +72,9 @@
 		setText("strategy-summary", `A ${initialCash} simulated portfolio tracking the largest company among ${issuerCount || "the"} tracked issuers.`);
 		renderBenchmarkSummary(latest, king.symbol);
 		renderChallengers(data.challengers, king);
+		const record = buildSuccessionRecord(data, finiteNumber(value) ? Number(value) : null, latest ? latest.marketDate : null);
+		rotations = record.events.filter((event) => event.type === "rotation");
+		renderSuccessionRecord(record);
 
 		const range = document.getElementById("chart-date");
 		range.min = "0";
@@ -116,6 +120,7 @@
 			const qqqValue = Number(row.qqqValue);
 			byDate.set(row.date, {
 				date: row.date, marketDate, timestamp: Date.parse(`${row.date}T00:00:00Z`),
+				strategySymbol: row.strategySymbol || null,
 				strategyValue, spyValue, qqqValue,
 				excessVsSpy: strategyValue - spyValue,
 				excessVsQqq: strategyValue - qqqValue
@@ -166,6 +171,162 @@
 		});
 	}
 
+	// Rebuilds every purchase, sale and month-end review from the recorded succession checks.
+	// Trade prices come from each check's estimates; share counts are portfolio value / price.
+	function buildSuccessionRecord(data, currentValue, latestDate) {
+		const checks = (Array.isArray(data.successionChecks) ? data.successionChecks : [])
+			.filter((check) => check && validDate(check.effectiveMarketDate) && Array.isArray(check.estimates))
+			.slice().sort((a, b) => a.effectiveMarketDate.localeCompare(b.effectiveMarketDate));
+		const events = checks.map((check) => {
+			const estimateFor = (symbol) => check.estimates.find((item) => item && item.symbol === symbol) || null;
+			const type = check.action === "assignment" ? "assignment" : check.action === "rotated" ? "rotation" : "review";
+			const challenger = check.estimates
+				.filter((item) => item && item.symbol !== check.holderAfter && positiveNumber(item.estimatedMarketCap))
+				.sort((a, b) => Number(b.estimatedMarketCap) - Number(a.estimatedMarketCap))[0] || null;
+			return {
+				type,
+				date: check.effectiveMarketDate,
+				from: check.holderBefore,
+				to: check.holderAfter,
+				margin: finiteNumber(check.requiredMargin) ? Number(check.requiredMargin) : null,
+				value: positiveNumber(check.portfolioValue),
+				bought: type === "review" ? null : estimateFor(check.holderAfter),
+				sold: type === "rotation" ? estimateFor(check.holderBefore) : null,
+				leaderCap: positiveNumber(check.leaderEstimatedMarketCap),
+				holderCap: positiveNumber(check.holderEstimatedMarketCap),
+				challenger
+			};
+		});
+		const purchases = events.filter((event) => event.type !== "review");
+		const reigns = purchases.map((purchase, index) => {
+			const next = purchases[index + 1];
+			return {
+				symbol: purchase.to,
+				name: purchase.bought && purchase.bought.name,
+				start: purchase.date,
+				end: next ? next.date : latestDate,
+				isCurrent: !next,
+				startValue: purchase.value,
+				endValue: next ? next.value : currentValue
+			};
+		});
+		return { events, reigns };
+	}
+
+	function renderSuccessionRecord(record) {
+		const reignList = document.getElementById("reign-list");
+		const chronicleList = document.getElementById("chronicle-list");
+		reignList.replaceChildren();
+		chronicleList.replaceChildren();
+		const { events, reigns } = record;
+		if (!events.length) {
+			setText("history-caption", "No succession reviews have been recorded yet.");
+			reignList.append(htmlEl("li", "history-empty", "No reigns yet."));
+			chronicleList.append(htmlEl("li", "history-empty", "No trades or reviews yet."));
+			return;
+		}
+		const handoffs = events.filter((event) => event.type === "rotation").length;
+		const times = handoffs === 0 ? "has not changed hands yet" : handoffs === 1 ? "has changed hands once" : handoffs === 2 ? "has changed hands twice" : `has changed hands ${handoffs} times`;
+		setText("history-caption", `${events.length} month-end check${events.length === 1 ? "" : "s"} since ${formatDate(events[0].date)}. The throne ${times}.`);
+		reigns.slice().reverse().forEach((reign) => reignList.append(reignItem(reign)));
+		events.slice().reverse().forEach((event) => chronicleList.append(event.type === "review" ? reviewItem(event) : tradeItem(event)));
+	}
+
+	function reignItem(reign) {
+		const item = htmlEl("li", reign.isCurrent ? "reign is-current" : "reign");
+		const who = htmlEl("div", "reign-who");
+		const title = htmlEl("p", "reign-title");
+		title.append(htmlEl("span", "reign-symbol", reign.symbol || "---"), htmlEl("span", "reign-name", reign.name || ""));
+		if (reign.isCurrent) title.append(htmlEl("span", "reign-badge", "Current"));
+		const days = daysBetween(reign.start, reign.end);
+		const span = `${formatDate(reign.start)} – ${reign.isCurrent ? "present" : formatDate(reign.end)}`;
+		who.append(title, htmlEl("p", "reign-dates", days === null ? span : `${span} · ${days} day${days === 1 ? "" : "s"}`));
+		const change = reign.startValue && finiteNumber(reign.endValue) ? Number(reign.endValue) / reign.startValue - 1 : null;
+		const result = htmlEl("div", "reign-result");
+		result.append(signedEl("p", "reign-return", change, formatSignedPercent),
+			htmlEl("p", "reign-values", `${formatCurrency(reign.startValue)} → ${formatCurrency(reign.endValue)}`));
+		item.append(who, result);
+		return item;
+	}
+
+	function tradeItem(event) {
+		const item = htmlEl("li", "chronicle-item is-trade");
+		const head = htmlEl("p", "chronicle-head");
+		head.append(timeEl(event.date), htmlEl("span", "chronicle-badge", event.type === "assignment" ? "First purchase" : "Throne changed hands"));
+		const legs = htmlEl("dl", "trade-legs");
+		if (event.sold) legs.append(tradeLeg("Sold", tradeText(event.value, event.sold)));
+		if (event.bought) legs.append(tradeLeg("Bought", tradeText(event.value, event.bought)));
+		legs.append(tradeLeg(event.type === "assignment" ? "Invested" : "Trade value", formatCurrency(event.value)));
+		item.append(head, legs, htmlEl("p", "chronicle-why", tradeReason(event)));
+		return item;
+	}
+
+	function reviewItem(event) {
+		const item = htmlEl("li", "chronicle-item");
+		const head = htmlEl("p", "chronicle-head");
+		head.append(timeEl(event.date), htmlEl("span", "chronicle-summary", `${event.to || "---"} kept the throne`),
+			htmlEl("span", "chronicle-value", `Portfolio ${formatCurrency(event.value)}`));
+		item.append(head);
+		const note = reviewNote(event);
+		if (note) item.append(htmlEl("p", "chronicle-why", note));
+		return item;
+	}
+
+	function tradeLeg(label, text) {
+		const wrapper = document.createElement("div");
+		wrapper.append(htmlEl("dt", "", label), htmlEl("dd", "", text));
+		return wrapper;
+	}
+
+	function tradeText(value, estimate) {
+		const price = positiveNumber(estimate.price);
+		if (!value || !price) return estimate.symbol || "---";
+		const shares = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(value / price);
+		return `${shares} ${estimate.symbol} at ${formatCurrency(price)}`;
+	}
+
+	function tradeReason(event) {
+		if (event.type === "assignment") {
+			return `${event.to} was the largest tracked company, with an estimated market cap of ${formatMarketCap(event.leaderCap)}.`;
+		}
+		const lead = event.leaderCap && event.holderCap ? event.leaderCap / event.holderCap - 1 : null;
+		return `${event.to}'s estimated market cap (${formatMarketCap(event.leaderCap)}) passed ${event.from}'s (${formatMarketCap(event.holderCap)}) by ${formatPercent(lead)}, clearing the ${formatMargin(event.margin)} margin.`;
+	}
+
+	function reviewNote(event) {
+		const rival = event.challenger;
+		if (!rival || !event.holderCap) return "";
+		const gap = Number(rival.estimatedMarketCap) / event.holderCap - 1;
+		if (gap > 0) return `${rival.symbol} was ${formatPercent(gap)} larger but did not clear the ${formatMargin(event.margin)} margin.`;
+		return `Closest challenger: ${rival.symbol}, ${formatPercent(Math.abs(gap))} behind.`;
+	}
+
+	function timeEl(date) {
+		const element = htmlEl("time", "", formatDate(date));
+		if (validDate(date)) element.setAttribute("datetime", date);
+		return element;
+	}
+
+	function signedEl(tag, className, value, formatter) {
+		const element = htmlEl(tag, className, formatter(value));
+		element.classList.toggle("is-positive", finiteNumber(value) && Number(value) > 0);
+		element.classList.toggle("is-negative", finiteNumber(value) && Number(value) < 0);
+		return element;
+	}
+
+	function daysBetween(start, end) {
+		if (!validDate(start) || !validDate(end)) return null;
+		return Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000);
+	}
+
+	function formatPercent(value) {
+		return finiteNumber(value) ? `${(Number(value) * 100).toFixed(2)}%` : "---";
+	}
+
+	function formatMargin(value) {
+		return finiteNumber(value) ? `${Number((Number(value) * 100).toFixed(2))}%` : "required";
+	}
+
 	function setupControls() {
 		const buttons = document.querySelectorAll("[data-chart-view]");
 		buttons.forEach((button) => button.addEventListener("click", () => {
@@ -209,8 +370,9 @@
 		chartLayout = null;
 		const first = snapshots[0];
 		const latest = snapshots[snapshots.length - 1];
+		const handoffText = rotations.map((event) => ` The throne changed hands on ${formatDate(event.date)}, from ${event.from} to ${event.to}.`).join("");
 		setText("chart-context", first
-			? `${chartViewDescription()} Market-close history from ${formatDate(first.date)} through ${formatDate(latest.marketDate)}. All portfolios started with ${formatCurrency(startingCash)}. Use the date slider to inspect every available market close.`
+			? `${chartViewDescription()} Market-close history from ${formatDate(first.date)} through ${formatDate(latest.marketDate)}. All portfolios started with ${formatCurrency(startingCash)}.${handoffText} Use the date slider to inspect every available market close.`
 			: `${chartViewDescription()} Benchmark history has not been published yet.`);
 		empty.hidden = snapshots.length >= 2;
 		if (snapshots.length < 2) {
@@ -253,6 +415,16 @@
 			const y = yFor(0);
 			chart.append(svgEl("line", { class: "chart-zero", x1: margin.left, x2: width - margin.right, y1: y, y2: y }));
 		}
+		// Mark each change of holder so the chart shows when the portfolio switched companies.
+		rotations.forEach((event) => {
+			const row = snapshots.find((item) => item.date >= event.date);
+			if (!row || event.date < first.date) return;
+			const x = xFor(row);
+			const nearRight = x > width - margin.right - 90;
+			chart.append(svgEl("line", { class: "chart-rotation", x1: x, x2: x, y1: margin.top, y2: height - margin.bottom, "aria-hidden": "true" }));
+			chart.append(svgEl("text", { class: "chart-rotation-label", x: nearRight ? x - 6 : x + 6, y: margin.top + 12, "text-anchor": nearRight ? "end" : "start", "aria-hidden": "true" },
+				`${event.from} → ${event.to}`));
+		});
 		series.forEach((line) => {
 			const d = snapshots.map((row, index) => `${index ? "L" : "M"} ${xFor(row).toFixed(2)} ${yFor(row[line.key]).toFixed(2)}`).join(" ");
 			chart.append(svgEl("path", { class: `chart-line ${line.className}`, d, "aria-hidden": "true" }));
@@ -315,10 +487,11 @@
 		const series = activeView === "value" ? VALUE_SERIES : EXCESS_SERIES;
 		const descriptions = series.map((line) => {
 			const formatted = activeView === "excess" ? formatSignedCurrency(row[line.key]) : formatCurrency(row[line.key]);
+			const label = line.key === "strategyValue" && row.strategySymbol ? `${line.label} · ${row.strategySymbol}` : line.label;
 			const item = htmlEl("span", line.className);
-			item.append(`${line.label} `, htmlEl("strong", "", formatted));
+			item.append(`${label} `, htmlEl("strong", "", formatted));
 			values.append(item);
-			return `${line.label} ${formatted}`;
+			return `${label} ${formatted}`;
 		});
 		const description = `${formatDate(row.marketDate)}. ${descriptions.join(". ")}.`;
 		range.setAttribute("aria-valuetext", description);

@@ -377,6 +377,12 @@
 					}
 				];
 
+				// Show or hide a dropdown and keep its toggle's aria-expanded in sync.
+				function setOpen(item, open) {
+					item.$dropdown.toggle(open);
+					item.$link.attr('aria-expanded', open ? 'true' : 'false');
+				}
+
 				$.each(dropdowns, function(index, item) {
 					item.$link.on('click', function(event) {
 						event.preventDefault();
@@ -385,15 +391,15 @@
 						var isVisible = item.$dropdown.is(':visible');
 
 						$.each(dropdowns, function(otherIndex, otherItem) {
-							otherItem.$dropdown.hide();
+							setOpen(otherItem, false);
 						});
 
-						item.$dropdown.toggle(!isVisible);
+						setOpen(item, !isVisible);
 					});
 
 					item.$dropdown.find('.dropdown-item').on('click', function(event) {
 						event.stopPropagation();
-						item.$dropdown.hide();
+						setOpen(item, false);
 					});
 				});
 
@@ -403,7 +409,20 @@
 
 					$.each(dropdowns, function(index, item) {
 						if (!item.$navItem.is($target) && item.$navItem.has($target).length === 0) {
-							item.$dropdown.hide();
+							setOpen(item, false);
+						}
+					});
+				});
+
+				// Close an open dropdown with Escape and return focus to its toggle.
+				$(document).on('keydown', function(event) {
+					if (event.key !== 'Escape')
+						return;
+
+					$.each(dropdowns, function(index, item) {
+						if (item.$dropdown.is(':visible')) {
+							setOpen(item, false);
+							item.$link.trigger('focus');
 						}
 					});
 				});

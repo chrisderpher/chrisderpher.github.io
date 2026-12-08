@@ -1437,6 +1437,8 @@ input, select, textarea {
 			#header nav ul li.games-nav-item .games-dropdown li a,
 			#header nav ul li.automation-nav-item .automation-dropdown li a {
 				display: block;
+				height: auto;
+				line-height: 1.5;
 				padding: 0.75rem 1.25rem;
 				text-transform: uppercase;
 				letter-spacing: 0.2rem;
@@ -1449,6 +1451,41 @@ input, select, textarea {
 			#header nav ul li.automation-nav-item .automation-dropdown li a:hover {
 				background-color: rgba(255, 255, 255, 0.075);
 			}
+
+		/* Dropdown toggles are real buttons; undo the template's button styling so they match the nav links. */
+			#header nav ul li button.nav-toggle {
+				display: block;
+				width: 7.5rem;
+				min-width: 7.5rem;
+				height: 2.75rem;
+				line-height: 2.75rem;
+				margin: 0;
+				padding: 0 0.5rem;
+				border: 0;
+				border-radius: 0;
+				box-shadow: none;
+				background-color: transparent;
+				font-family: inherit;
+				font-size: 0.8rem;
+				font-weight: inherit;
+				letter-spacing: 0.2rem;
+				text-align: center;
+				text-transform: uppercase;
+			}
+
+				#header nav ul li button.nav-toggle:hover,
+				#header nav ul li button.nav-toggle[aria-expanded="true"] {
+					background-color: rgba(255, 255, 255, 0.075);
+				}
+
+				#header nav ul li button.nav-toggle:active {
+					background-color: rgba(255, 255, 255, 0.175);
+				}
+
+				#header nav ul li button.nav-toggle:focus-visible {
+					outline: 2px solid #ffffff;
+					outline-offset: -4px;
+				}
 
 		#header nav.use-middle:after {
 			content: '';
@@ -1534,6 +1571,28 @@ input, select, textarea {
 
 		}
 
+		/* Six nav items don't fit on one row between the stacked (<=480px) and full layouts, so use a 3x2 grid. */
+		@media screen and (min-width: 481px) and (max-width: 736px) {
+
+			#header nav ul {
+				display: grid;
+				grid-template-columns: repeat(3, auto);
+			}
+
+				#header nav ul li:nth-child(3n+1) {
+					border-left: 0;
+				}
+
+				#header nav ul li:nth-child(n+4) {
+					border-top: solid 1px #ffffff;
+				}
+
+			#header nav.use-middle:after {
+				display: none;
+			}
+
+		}
+
 		@media screen and (max-width: 480px) {
 
 			#header {
@@ -1562,7 +1621,8 @@ input, select, textarea {
 							border-top: 0;
 						}
 
-						#header nav ul li a {
+						#header nav ul li a,
+						#header nav ul li button.nav-toggle {
 							height: 3rem;
 							line-height: 3rem;
 							min-width: 0;
