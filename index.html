@@ -4,14 +4,14 @@
 		<title>Chris Murphy | CISSP, CCNP | Cybersecurity &amp; Network Engineering</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="CISSP- and CCNP-certified cybersecurity and network engineering professional specializing in incident response, CSIRT/SOC operations, major incident management, and federal IT environments." />
+		<meta name="description" content="I’m Chris Murphy, a CISSP- and CCNP-certified security and network engineer handling major incidents at the CDC. My resume, plus projects and browser games I’ve built." />
 		<link rel="canonical" href="https://chrismurphy.org/" />
 		<link rel="icon" type="image/png" href="images/favicon.png" />
 		<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Chris Murphy" />
 		<meta property="og:title" content="Chris Murphy | CISSP, CCNP | Cybersecurity &amp; Network Engineering" />
-		<meta property="og:description" content="CISSP- and CCNP-certified cybersecurity and network engineering professional specializing in incident response, CSIRT/SOC operations, major incident management, and federal IT environments." />
+		<meta property="og:description" content="I’m Chris Murphy, a CISSP- and CCNP-certified security and network engineer handling major incidents at the CDC. My resume, plus projects and browser games I’ve built." />
 		<meta property="og:url" content="https://chrismurphy.org/" />
 		<meta property="og:image" content="https://chrismurphy.org/images/og-image.jpg" />
 		<meta property="og:image:width" content="1200" />
@@ -41,20 +41,21 @@
 						<nav>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
-								<li><a href="#Projects">Projects</a></li>
+								<li class="automation-nav-item">
+									<button type="button" id="automation-link" class="nav-toggle" aria-expanded="false" aria-controls="automation-dropdown">Projects</button>
+									<ul class="automation-dropdown" id="automation-dropdown" style="display: none;">
+										<li><a href="throne/" class="dropdown-item">Throne</a></li>
+										<li><a href="automating-humble-choice-steam-redemptions-with-playwright/" class="dropdown-item">Humble Helper</a></li>
+										<li><a href="home-network-portal-that-does-not-forget-security/" class="dropdown-item">Stream Portal</a></li>
+										<li><a href="#Projects" class="dropdown-item">All Projects</a></li>
+									</ul>
+								</li>
 								<li class="games-nav-item">
 									<button type="button" id="games-link" class="nav-toggle" aria-expanded="false" aria-controls="games-dropdown">Games</button>
 									<ul class="games-dropdown" id="games-dropdown" style="display: none;">
 										<li><a href="fractions/" class="dropdown-item">Fractions</a></li>
 										<li><a href="morse/" class="dropdown-item">Morse</a></li>
 										<li><a href="ouroboros/" class="dropdown-item">Ouroboros</a></li>
-									</ul>
-								</li>
-								<li class="automation-nav-item">
-									<button type="button" id="automation-link" class="nav-toggle" aria-expanded="false" aria-controls="automation-dropdown">Automation</button>
-									<ul class="automation-dropdown" id="automation-dropdown" style="display: none;">
-										<li><a href="automating-humble-choice-steam-redemptions-with-playwright/" class="dropdown-item">Humble Helper</a></li>
-										<li><a href="home-network-portal-that-does-not-forget-security/" class="dropdown-item">Stream Portal</a></li>
 									</ul>
 								</li>
 								<li><a href="#Resume">Resume</a></li>
@@ -68,70 +69,66 @@
 
 						<!-- Intro -->
 							<article id="intro">
-								<h2 class="major">Chris Murphy, CISSP, CCNP</h2>
+								<h2 class="major">Hi, I’m Chris</h2>
 								<img src="images/IMG_1760 square.JPG" alt="Chris Murphy" />
-								<p>I’m a cybersecurity and network engineering professional with extensive experience supporting mission-critical federal IT environments, including security operations, incident response, enterprise network operations, and major incident management for the Centers for Disease Control and Prevention (CDC).</p>
-								<p>I specialize in coordinating high-impact incidents across technical teams, investigating complex security and network issues, managing escalations, and restoring critical services. My background combines hands-on network and security operations with incident leadership, root cause analysis, and cross-functional stakeholder communication.</p>
-								<p>I hold CISSP and Cisco CCNP certifications, with experience across technologies including Splunk, CrowdStrike, Microsoft Defender, Fortinet, Zscaler, and enterprise Cisco networking.</p>
-								<p>I’m particularly interested in senior incident response, CSIRT, security operations, network engineering, and cybersecurity opportunities where I can combine technical problem-solving with incident leadership and operational improvement.</p>
+								<p>I work in cybersecurity and network operations, and right now that means supporting the Centers for Disease Control and Prevention (CDC) as a Cyber Security Analyst and Major Incident Manager. When something breaks or looks off, I’m usually one of the people figuring out what’s going on and getting the right folks on a call to fix it.</p>
+								<p>I came up through network engineering and moved into security, so I’m comfortable both digging into the technical problem and running the response around it. I hold a CISSP and a Cisco CCNP, and I work with Splunk, CrowdStrike, Microsoft Defender, Fortinet, Zscaler, and a lot of Cisco gear.</p>
+								<p>I’m looking for a senior role in incident response, CSIRT, security operations, or network engineering. Ideally, somewhere I can keep my hands on the technical work and also help lead when things go sideways.</p>
 
 								<h3>CDC Security and Network Operations</h3>
-								<p>Currently, I work as a Cyber Security Analyst / Major Incident Manager supporting the CDC in a 24/7 hybrid NOSC/SOC environment. My day-to-day work connects network monitoring, security operations, alert triage, phishing analysis, and escalation management. The issues range from failed logins, phishing submissions, suspicious endpoint activity, and firewall events to DDoS activity, connectivity loss, and major outages.</p>
+								<p>The CDC runs a 24/7 hybrid NOSC/SOC, so network and security problems land in the same place. On a normal shift I might be triaging failed logins, phishing reports, a suspicious endpoint, or firewall events. On a bad one it’s DDoS activity, lost connectivity, or a major outage.</p>
 
 								<h3>Incident Coordination</h3>
-								<p>A big part of my value is judgment: deciding whether an alert is noise, a ticket, an escalation, or the beginning of a coordinated response. I investigate and document findings, manage tickets and conference bridges, and keep technical teams and federal stakeholders informed as the response develops. After service is restored, I help turn what we learned into root cause analysis, after-action reports, runbooks, and clearer procedures for the next incident.</p>
+								<p>A lot of the job is judgment. Is this alert noise? Does it need a ticket? Does somebody need to get pinged? Is this the start of something bigger? I dig in, write down what I find, run the tickets and conference bridges, and keep the technical teams and federal stakeholders updated as things unfold. Once service is back, I help write the root cause analysis and after-action report, and I update the runbooks so the next incident goes a little smoother.</p>
 
-								<h3>Leadership and Network Engineering</h3>
-								<p>I’ve managed and led a technical team of 12, coordinating priorities, supporting day-to-day operations, and helping teammates succeed. I like leading from the middle: translating ambiguity into action and making sure both the technical details and the human side of operations are handled well.</p>
-								<p>Before moving deeper into cybersecurity operations, I built my career across network engineering, Windows administration, monitoring operations, technical project management, and infrastructure deployments. At Trextel, I delivered a $20M dual-cellular network deployment across 7,000+ retail sites and 21,000+ endpoints, contributing to a $25M follow-on expansion. I also built and maintained a network-management platform and automated deployment and maintenance workflows with PowerShell and AutoHotKey.</p>
+								<h3>Leadership</h3>
+								<p>I’ve managed a technical team of 12. Most days that meant setting priorities, keeping operations running, and making sure everyone had what they needed. When a problem isn’t clear yet, I try to turn it into concrete next steps, and I keep an eye on how the people working on it are doing.</p>
 
-								<h3>Projects, Tools, and Curiosity</h3>
-								<p>I like building things because building is how I learn.</p>
-								<p>This site includes small browser-based games and interactive tools I created or adapted to practice skills and share useful learning experiences with others. Some of them are intentionally simple, but they reflect how I like to approach learning: make it interactive, make it repeatable, and make it just engaging enough that practice becomes easier.</p>
-								<p><strong>Some tools I've made, featured on this site:</strong></p>
+								<h3>Before the CDC</h3>
+								<p>I spent years in network engineering, Windows administration, monitoring, technical project management, and infrastructure deployments. At Trextel, I delivered a $20M dual-cellular network rollout to more than 7,000 retail sites and 21,000 endpoints, which helped win a $25M follow-on expansion. I also built and maintained our network-management platform and wrote PowerShell and AutoHotKey scripts to automate deployment and maintenance work.</p>
+
+								<h3>Things I’ve Built</h3>
+								<p>I learn best by making things.</p>
+								<p>The games and tools on this site are things I made (or adapted) to practice a skill and share it with other people. Some are pretty simple on purpose. If practice is interactive and a little bit fun, I’m much more likely to keep doing it.</p>
+								<p><strong>A few favorites:</strong></p>
 								<ul>
-									<li><strong>Tape Measure Fraction Practice:</strong> a game for practicing imperial fractions, conversions, ordering, and arithmetic. I originally built it while renovating yet another bathroom for my mom. Between measuring and cutting porcelain tile, plywood, and pipes, I realized I was rustier with fractional math than I used to be. As much as I love my metric tape measure, most of our tools and materials are in imperial. This project helps keep those fraction skills quick and sharp while also giving other people a way to practice.</li>
-									<li><strong>Morse Code Trainer:</strong> an interactive Morse practice tool with audio, timing, and live decoding feedback. I kept seeing a Morse code training card on TikTok and thought it looked like a fun idea, so I decided to build my own version instead. The result is completely free and includes several features the original card doesn't have. Along with standard Morse practice, I added a streak mode that challenges you to correctly enter specific letters, a WPM mode for speed training, and a variety of other enhancements designed to make learning Morse more engaging and customizable.</li>
-									<li><strong>Ouroboros:</strong> a multiplication game inspired by a math game I used to play in school as a kid. The original only existed on Windows 98 and was Wild West Math's "Buckin' Bronco" game. I set out to recreate the feeling of racing against the clock under pressure, but ended up changing quite a bit along the way. The circular game board, streak mechanics, scoring system, and overall presentation are my own additions, while the core idea of answering multiplication problems quickly before the pressure catches up comes from that childhood memory.</li>
-									<li><strong>Humble Choice Steam Redemption Automation:</strong> a supervised Playwright automation project that removes repetitive browser clicking while keeping the user in control. The project uses browser automation to navigate Humble Bundle's redemption workflow, identify unclaimed keys, and step through the redemption process while still requiring user oversight at key decision points. What started as a way to save myself from hundreds of repetitive clicks became another example of a mindset I apply almost everywhere: if I find myself doing the same task repeatedly, I start thinking about whether it can be automated, simplified, or made more reliable.</li>
+									<li><strong><a href="fractions/">Tape Measure Fraction Practice</a>:</strong> I built this while renovating yet another bathroom for my mom, when I noticed my fraction math had gotten rusty. I love my metric tape measure, but most of our tools and materials are imperial, so this keeps me quick at it.</li>
+									<li><strong><a href="morse/">Morse Code Trainer</a>:</strong> I kept seeing a Morse training card on TikTok and figured I could build my own. Mine is free, plays audio, decodes as you key, and has streak and WPM modes the card can’t do.</li>
+									<li><strong><a href="ouroboros/">Ouroboros</a>:</strong> a multiplication game based on Wild West Math’s “Buckin’ Bronco,” which I played on Windows 98 as a kid. I wanted to get back that rush of racing the clock, then added my own circular board, streaks, and scoring.</li>
+									<li><strong><a href="automating-humble-choice-steam-redemptions-with-playwright/">Humble Helper</a>:</strong> a Playwright script that clicks through Humble Bundle’s key redemption for you and checks with you at the important points. I built it because I didn’t want to click through hundreds of keys by hand.</li>
 								</ul>
-								<p>That approach carries over into my professional work as well. Whether I'm writing PowerShell scripts, building small utilities, creating browser automations, improving workflows, or finding ways to reduce operational friction, I enjoy using technology to eliminate repetitive work so people can spend more time solving problems that actually require human judgment. The technical challenge is often interesting, but what really motivates me is building systems that are efficient, repeatable, and less prone to human error.</p>
-								<p>The Humble automation project is a good example of how I think about technology and trust. It automates a boring task, but because it touches real user accounts, the article is written with transparency first: <strong>read the source</strong>, understand what it does, copy the files yourself if you prefer, but do not blindly trust code from a stranger on the internet.</p>
-								<p>That mindset comes directly from working in cybersecurity. Useful automation should reduce friction without hiding risk.</p>
 
 								<h3>Outside of Work</h3>
-								<p>I’m an electronics nerd, a tinkerer, and a hands-on builder.</p>
-								<p>I’ve built and modified 3D printers, including a recent scratch-built machine, and I currently have more printers than any reasonable person should probably admit to owning. I’ve been building, soldering, repairing, and flying FPV drones for about a decade. I enjoy working with Raspberry Pis, Arduinos, ESP32s, sensors, firmware, mechanical keyboards, embedded-style projects, and anything that lets software meet the physical world.</p>
-								<p>That curiosity is part of my professional identity too. I like learning new systems, understanding how things fail, and turning rough knowledge into something useful for a team.</p>
+								<p>I’m an electronics nerd and I like building things with my hands.</p>
+								<p>I’ve built and modded 3D printers, including one I recently built from scratch, and I own more 3D printers than I should probably admit. I’ve been building, soldering, fixing, and flying FPV drones for about ten years. I also play around with Raspberry Pis, Arduinos, ESP32s, sensors, firmware, and mechanical keyboards. Basically anything where code ends up doing something in the real world.</p>
+								<p>That curiosity comes to work with me. I like figuring out how a new system works and how it breaks, then writing it down so the rest of the team doesn’t have to learn it the hard way.</p>
 
 								<h3>How I Work</h3>
-								<p>I care about being technically useful, but I care just as much about being easy to work with. I want the work to be done well, the team to be stronger, and the people depending on us to feel like someone competent is paying attention.</p>
-								<p>If you want someone who can understand a network issue, coordinate the response, explain what happened, build a tool to make the next response easier, and still get excited about soldering an ESP32 project after work, that’s where I fit best.</p>
-								<p>Whether it's cybersecurity, network engineering, incident response, automation, or building something from scratch, I’m always interested in solving meaningful problems and learning from smart people. Take a look at my <a href="#Resume">resume</a>, explore my <a href="#Projects">projects</a> and <a href="#Games">games</a>, and <a href="#contact">get in touch</a> if you'd like to work together.</p>
+								<p>I want to be good at the technical work, and I want to be easy to work with. When people are counting on us, they should be able to tell someone competent is paying attention.</p>
+								<p>If you need someone who can track down a network problem, run the response, explain what happened, and then review the process so the next one goes better, I’d like to hear from you. I’ll probably still go home and solder an ESP32 project after work.</p>
+								<p>Have a look at my <a href="#Resume">resume</a>, poke around the <a href="#Projects">projects</a> and <a href="#Games">games</a>, and <a href="#contact">get in touch</a> if you’d like to work together.</p>
 							</article>
 
 						<!-- Projects -->
 							<article id="Projects">
 								<h2 class="major">Projects</h2>
-								<span class="image main"><img src="images/cmlogo.png" alt="" /></span>
-								<p>A few public experiments and writeups live here as I keep building the site out.</p>
+								<p>Side projects I’ve built outside of work, with notes on how they work.</p>
 								<ul>
-									<li><a href="throne/">Who Owns the Throne?</a> - a fake-money market-cap dashboard that tracks which mega-cap company holds the crown.</li>
-									<li><a href="automating-humble-choice-steam-redemptions-with-playwright/">Humble Choice Steam Redemption Automation</a> - a supervised browser automation writeup.</li>
-									<li><a href="home-network-portal-that-does-not-forget-security/">Home Network Portal</a> - a short writeup about a safer family-facing stream portal.</li>
+									<li><a href="throne/">Who Owns the Throne?</a> - a simulated $10,000 portfolio that follows whichever of 13 big companies is currently the largest, compared against SPY and QQQ.</li>
+									<li><a href="automating-humble-choice-steam-redemptions-with-playwright/">Humble Helper</a> - a Playwright script that redeems your Humble Choice Steam keys while you supervise, with the full source to read first.</li>
+									<li><a href="home-network-portal-that-does-not-forget-security/">Stream Portal</a> - how I added a family-friendly stream portal to my home network with HTTPS and safer boundaries.</li>
 								</ul>
-								<p>One of my favorite projects that I'd love to upload is a bathroom renovation that I completed all of the work on, including plumbing, electrical, drywalling, and tiling. Photos to come.</p>
 							</article>
 
 
 							<!-- Games -->
 								<article id="Games">
 									<h2 class="major">Games</h2>
-									<p>Browser-based games and interactive tools I have built or adapted for the site.</p>
+									<p>Small browser games I built (or adapted) to practice skills I wanted to sharpen.</p>
 									<ul>
-										<li><a href="fractions/">Fractions</a> - practice arithmetic with fraction drills.</li>
-										<li><a href="morse/">Morse</a> - a Morse code learning and audio practice project.</li>
-										<li><a href="ouroboros/">Ouroboros</a> - a snake-inspired math and reflex game.</li>
+										<li><a href="fractions/">Tape Measure Fraction Practice</a> - drills for reading, converting, ordering, and adding imperial fractions.</li>
+										<li><a href="morse/">Morse Code Trainer</a> - Morse practice with audio, live decoding, a streak mode, and WPM speed training.</li>
+										<li><a href="ouroboros/">Ouroboros</a> - a multiplication speed drill on a circular track. Build streaks and race the clock.</li>
 									</ul>
 								</article>
 
@@ -140,12 +137,12 @@
 								<h2 class="major">Resume</h2>
 								<img src="images/orgchartphoto.png" alt="Chris Murphy" />
 								<h3>Chris Murphy, CISSP, CCNP</h3>
-								<p>Senior Cybersecurity &amp; Network Security Professional</p>
-								<p class="resume-contact">Atlanta, GA · <a href="tel:+16787724079">678-772-4079</a> · <a href="mailto:Chris@ChrisMurphy.org">Chris@ChrisMurphy.org</a><br>
+								<p>Senior Cybersecurity &amp; Network Engineer</p>
+								<p class="resume-contact">Atlanta, GA · <a href="mailto:Chris@ChrisMurphy.org">Chris@ChrisMurphy.org</a><br>
 									<a href="https://www.linkedin.com/in/Chris--Murphy/" target="_blank" rel="noopener noreferrer">linkedin.com/in/Chris--Murphy/</a> · <a href="https://chrismurphy.org/">ChrisMurphy.org</a></p>
 
 								<h3>Professional Summary</h3>
-								<p>CISSP- and CCNP-certified cybersecurity professional with 10+ years across federal security operations, incident response, network operations, and enterprise infrastructure. Serve as a Major Incident Manager for the CDC Network Operations Security Center (NOSC), leading cross-functional response to high-impact security and availability incidents. Hands-on experience with Splunk, CrowdStrike, Microsoft Defender, Fortinet, Zscaler, Akamai, ExtraHop, Azure, and Microsoft Entra, backed by deep networking knowledge in BGP, OSPF, VPN, SD-WAN, monitoring, and root-cause analysis. Experienced in NIST-, FISMA-, and FedRAMP-aligned federal environments.</p>
+								<p>CISSP- and CCNP-certified cybersecurity professional with 10+ years across federal security operations, incident response, network operations, and enterprise infrastructure. Serve as a Major Incident Manager for the CDC Network Operations Security Center (NOSC), leading cross-functional response to high-impact security and availability incidents. Hands-on across SIEM, EDR/XDR, network security, and cloud identity platforms, backed by deep networking knowledge in BGP, OSPF, VPN, SD-WAN, monitoring, and root-cause analysis. Experienced in NIST-, FISMA-, and FedRAMP-aligned federal environments.</p>
 
 								<h3>Core Expertise</h3>
 								<ul>
@@ -162,7 +159,6 @@
 									<li>Serve as Major Incident Manager for the CDC NOSC, directing response to high-priority outages and security-impacting events across multiple technical teams and federal stakeholders.</li>
 									<li>Investigate and coordinate response to malware, suspicious user behavior, network exploitation attempts, potential data exfiltration, DDoS activity, and lost/stolen device incidents.</li>
 									<li>Perform alert triage, log review, and incident scoping using Splunk and security/visibility platforms across endpoint, network, and cloud contexts.</li>
-									<li>Work with CrowdStrike, Microsoft Defender, Trellix, Fortinet, Zscaler, Akamai, ExtraHop, SolarWinds, WhatsUp Gold, Azure, and Microsoft Entra.</li>
 									<li>Coordinate with CDC support teams, vendors, and federal partners including HHS to gather technical context, drive remediation, and restore services.</li>
 									<li>Develop and maintain incident runbooks, escalation procedures, templates, and operational documentation used across the NOSC.</li>
 									<li>Author After-Action Reports and post-incident reviews for CDC leadership, documenting root cause, corrective actions, and follow-up recommendations.</li>

@@ -1676,6 +1676,11 @@ input, select, textarea {
 		max-height: 50%;
 	}
 
+	#intro > img,
+	#Resume > img {
+		margin-bottom: 2.5rem;
+	}
+
 	#Resume .resume-contact {
 		overflow-wrap: anywhere;
 	}
