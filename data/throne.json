@@ -3,7 +3,7 @@
   "title": "Who Owns the Throne?",
   "startingCash": 10000,
   "strategyStartDate": "2026-03-31",
-  "lastUpdated": "2026-12-12T12:17:20.548Z",
+  "lastUpdated": "2026-12-13T09:58:34.184Z",
   "lastSuccessionCheck": "2026-11-30",
   "successionMargin": 0.005,
   "candidateUniverse": [
@@ -80,7 +80,7 @@
       "alternateTickers": [
         "GOOG"
       ],
-      "marketCap": 3265379750852,
+      "marketCap": 3266266847774,
       "price": 268.85,
       "priceIsFresh": true,
       "marketCapIsFresh": true,
@@ -166,7 +166,7 @@
       "alternateTickers": [
         "BRK.A"
       ],
-      "marketCap": 1191260424328,
+      "marketCap": 1191858127176,
       "price": 560.719970703125,
       "priceIsFresh": true,
       "marketCapIsFresh": true,
@@ -1891,7 +1891,7 @@
   "history": {
     "schemaVersion": 3,
     "startDate": "2026-03-31",
-    "endDate": "2026-12-12",
+    "endDate": "2026-12-13",
     "startingCash": 10000,
     "initialSymbol": "NVDA",
     "baselinePrices": {
@@ -5757,6 +5757,21 @@
       },
       {
         "date": "2026-12-12",
+        "marketDate": "2026-12-11",
+        "isCarriedForward": true,
+        "carryForwardReason": "market-closed",
+        "strategySymbol": "AAPL",
+        "strategyValue": 11530.34,
+        "spyValue": 10844.94,
+        "qqqValue": 11098.27,
+        "excessVsSpy": 685.4,
+        "excessVsQqq": 432.07,
+        "strategyPrice": 338.65,
+        "spyPrice": 705.29,
+        "qqqPrice": 640.57
+      },
+      {
+        "date": "2026-12-13",
         "marketDate": "2026-12-11",
         "isCarriedForward": true,
         "carryForwardReason": "market-closed",
